@@ -5,7 +5,7 @@ Use a Django-compatible hosting platform with PostgreSQL and persistent media st
 | Environment variable | Production value |
 | --- | --- |
 | `DJANGO_DEBUG` | `0` |
-| `DJANGO_SECRET_KEY` | Unique high-entropy key of at least 50 characters |
+| `DJANGO_SECRET_KEY` | Unique generated high-entropy key. Render's generated 256-bit value is supported. |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated approved hostnames |
 | `DJANGO_SITE_URL` | Canonical HTTPS origin using an approved hostname |
 | `DJANGO_DATABASE` | `postgresql` (SQLite is intentionally rejected when `DJANGO_DEBUG=0`) |

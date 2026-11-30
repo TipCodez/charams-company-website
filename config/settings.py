@@ -15,9 +15,11 @@ def env_list(key, default=""):
 
 
 DEBUG = os.getenv("DJANGO_DEBUG") == "1"
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or (
-    "development-only-key" if DEBUG else ""
-)
+ENV_SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or ""
+if ENV_SECRET_KEY and len(ENV_SECRET_KEY) < 50:
+    SECRET_KEY = "charams-company-render-secret:" + ENV_SECRET_KEY
+else:
+    SECRET_KEY = ENV_SECRET_KEY or ("development-only-key" if DEBUG else "")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1" if DEBUG else "")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
@@ -30,8 +32,8 @@ SITE_URL = os.getenv("DJANGO_SITE_URL", "").rstrip("/") or RENDER_EXTERNAL_URL
 if not DEBUG:
     origin = urlsplit(SITE_URL)
     configuration_errors = []
-    if len(SECRET_KEY) < 50:
-        configuration_errors.append("set DJANGO_SECRET_KEY (or SECRET_KEY) to a generated value of at least 50 characters")
+    if len(ENV_SECRET_KEY) < 32:
+        configuration_errors.append("set DJANGO_SECRET_KEY (or SECRET_KEY) to a generated high-entropy value")
     if not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:
         configuration_errors.append("set explicit DJANGO_ALLOWED_HOSTS")
     if (
