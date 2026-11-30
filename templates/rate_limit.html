@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Please Retry · {{ company.name }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="shell section form-shell"><div class="panel"><h1>Too many quotation attempts</h1><p>Please wait up to ten minutes before submitting again.</p><a class="btn outline" href="{% url 'quote' %}">Return to the quotation form</a></div></section>
+{% endblock %}

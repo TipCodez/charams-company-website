@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load store_media %}
+{% block title %}{% if store %}{{ store.name }}{% else %}Products{% endif %} · {{ company.name }}{% endblock %}
+{% block og_title %}{% if store %}{{ store.name }}{% else %}Products{% endif %} · {{ company.name }}{% endblock %}
+{% block description %}{% if store %}{{ store.description|striptags|truncatechars:155 }}{% else %}Search the shared CHARAMS catalogue and filter by store, category and availability.{% endif %}{% endblock %}
+{% block content %}
+<section class="page-banner{% if store %} with-image{% endif %}">
+  {% if store %}<img src="{{ store|store_picture:1 }}" alt="{% if store.banner_image or store.image %}{{ store.name }}{% else %}Illustrative image for {{ store.name }}{% endif %}">{% endif %}
+  <div class="shell"><a class="breadcrumb" href="{% url 'stores' %}">Our Stores</a><h1>{% if store %}{{ store.name }}{% else %}Product catalogue{% endif %}</h1>
+    <p>{% if store %}{{ store.description }}{% else %}Find products across all four CHARAMS stores.{% endif %}</p>
+    {% if store and general_whatsapp %}<a class="btn glass" href="{{ general_whatsapp }}">Enquire on WhatsApp</a>{% endif %}
+  </div>
+</section>
+<section class="shell section">
+  <form method="get" class="filter-form" aria-label="Product filters">
+    <label>Search<input type="search" name="q" value="{{ query }}" maxlength="150" placeholder="Search products"></label>
+    {% if not store %}<label>Store<select name="store"><option value="">All stores</option>{% for option in nav_stores %}<option value="{{ option.slug }}" {% if option.slug == selected_store %}selected{% endif %}>{{ option.name }}</option>{% endfor %}</select></label>{% endif %}
+    <label>Category<select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if category.pk|stringformat:"s" == selected_category %}selected{% endif %}>{{ category.name }}{% if not store %} · {{ category.store.name }}{% endif %}</option>{% endfor %}</select></label>
+    <label>Availability<select name="availability"><option value="">Any availability</option>{% for value,label in availability_options %}<option value="{{ value }}" {% if value == selected_availability %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label>Sort by<select name="sort"><option value="name">Name</option><option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest</option><option value="price-low" {% if selected_sort == 'price-low' %}selected{% endif %}>Price ascending</option><option value="price-high" {% if selected_sort == 'price-high' %}selected{% endif %}>Price descending</option></select></label>
+    <button class="btn primary" type="submit">Apply filters</button>
+  </form>
+  <div class="section-heading results"><h2>Products</h2><span>{{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }} · <a href="{{ request.path }}">Clear filters</a></span></div>
+  {% include "includes/product_cards.html" with products=page_obj %}
+  {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Results pages">
+    {% if page_obj.has_previous %}<a class="btn outline" href="{% querystring page=page_obj.previous_page_number %}">Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="btn outline" href="{% querystring page=page_obj.next_page_number %}">Next</a>{% endif %}
+  </nav>{% endif %}
+</section>
+{% endblock %}

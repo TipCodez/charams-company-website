@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}About Us · {{ company.name }}{% endblock %}
+{% block og_title %}About Us · {{ company.name }}{% endblock %}
+{% block description %}Learn about CHARAMS COMPANY LIMITED and its four business divisions in Sunyani, Ghana.{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="shell"><h1>About us</h1><p>{{ company.name }} · {{ company.address }}</p></div></section>
+<section class="shell section split"><div class="prose"><h2>About CHARAMS</h2>{{ company.about|linebreaks }}</div>
+<div class="panel"><h2>Our business divisions</h2><ul class="points">{% for store in nav_stores %}<li><a href="{{ store.get_absolute_url }}">{{ store.name }}</a></li>{% endfor %}</ul></div></section>
+{% endblock %}

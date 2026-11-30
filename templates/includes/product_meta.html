@@ -1,0 +1,5 @@
+<div class="product-meta">
+  <strong>{% if product.price is not None %}{% if product.currency == 'GHS' %}GH₵{% else %}{{ product.currency }} {% endif %}{{ product.price|floatformat:2 }}{% else %}Price on request{% endif %}</strong>
+  <span>Per {{ product.selling_unit }}</span>
+  <span class="status">{{ product.get_availability_display }}</span>
+</div>

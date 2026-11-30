@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Quotation Received · {{ company.name }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="shell section form-shell"><div class="panel"><h1>Quotation request received</h1>
+<p>Keep this reference for follow-up with our team.</p><p class="reference">{{ reference }}</p>
+<div class="actions">{% if quote_whatsapp %}<a class="btn primary" href="{{ quote_whatsapp }}">Follow up on WhatsApp</a>{% endif %}<a class="btn outline" href="{% url 'products' %}">Back to products</a></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% load seo static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ company.name }} · Four Stores in Sunyani{% endblock %}</title>
+  <meta name="description" content="{% block description %}Explore timber, electrical products, meat products and plumbing materials from {{ company.name }} in Sunyani, Ghana.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ company.name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Browse our four stores in Sunyani and request a quotation.{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  {% if canonical %}<link rel="canonical" href="{{ canonical }}"><meta property="og:url" content="{{ canonical }}">{% endif %}
+  {% block social_image %}{% endblock %}
+  <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}">
+  {% block robots %}{% endblock %}
+  {% json_ld organization_schema %}
+  {% if website_schema %}{% json_ld website_schema %}{% endif %}
+  {% block structured_data %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="{% url 'home' %}">
+      {% if company.logo %}<img src="{{ company.logo.url }}" alt="{{ company.name }}">
+      {% else %}<span class="logo" aria-hidden="true">C</span><span>CHARAMS<small>COMPANY LIMITED</small></span>{% endif %}
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>
+      <span>Menu</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About Us</a>
+      <a href="{% url 'stores' %}" {% if request.resolver_match.url_name == 'stores' %}aria-current="page"{% endif %}>Our Stores</a>
+      <a href="{% url 'products' %}" {% if request.resolver_match.url_name == 'products' %}aria-current="page"{% endif %}>Products</a>
+      <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact Us</a>
+      <a class="btn primary" href="{% url 'quote' %}">Request a Quote <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+{% if company.maps_link %}
+<a class="directions-fab" href="{{ company.maps_link }}" target="_blank" rel="noopener noreferrer" aria-label="Get directions to {{ company.name }} on Google Maps (opens in a new tab)">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+  <span>Get directions</span>
+</a>
+{% endif %}
+<footer class="site-footer">
+  <div class="shell footer-grid" itemscope itemtype="https://schema.org/Organization">
+    <div><strong itemprop="name">{{ company.name }}</strong><p>Timber, electrical products, meat products and plumbing materials in Sunyani.</p></div>
+    <div><strong>Our stores</strong>{% for store in nav_stores %}<a href="{{ store.get_absolute_url }}">{{ store.name }}</a>{% endfor %}</div>
+    <div><strong>Customer enquiries</strong><a href="{% url 'contact' %}">Contact us</a><a href="{% url 'quote' %}">Request a quote</a>{% if general_whatsapp %}<a href="{{ general_whatsapp }}">WhatsApp</a>{% endif %}{% if company.facebook %}<a href="{{ company.facebook }}">Facebook</a>{% endif %}{% if company.instagram %}<a href="{{ company.instagram }}">Instagram</a>{% endif %}</div>
+    <div><strong>Visit or contact us</strong><p itemprop="address">{{ company.address }}</p>{% if company.phone %}<a href="tel:{{ company.phone }}">{{ company.phone }}</a>{% endif %}{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% endif %}</div>
+  </div>
+  <div class="shell copyright">© {% now "Y" %} {{ company.name }}</div>
+</footer>
+</body>
+</html>

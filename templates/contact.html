@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Contact Us · {{ company.name }}{% endblock %}
+{% block og_title %}Contact Us · {{ company.name }}{% endblock %}
+{% block description %}Contact CHARAMS COMPANY LIMITED in Sunyani or request a quotation online.{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="shell"><h1>Contact us</h1><p>Speak with {{ company.name }} about products and quotations.</p></div></section>
+<section class="shell section split">
+  <div class="panel"><h2>Company contact details</h2><p>{{ company.address }}</p>
+    {% if company.maps_link %}<p><a href="{{ company.maps_link }}" target="_blank" rel="noopener noreferrer">Get Google Maps directions <span aria-hidden="true">↗</span></a></p>{% endif %}
+    {% if company.phone %}<p><a href="tel:{{ company.phone }}">{{ company.phone }}</a></p>{% endif %}
+    {% if company.email %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p>{% endif %}
+    {% if general_whatsapp %}<a class="btn outline" href="{{ general_whatsapp }}">Contact on WhatsApp</a>{% endif %}
+    {% if not company.phone and not company.email and not general_whatsapp %}<p>Direct contact details will be published when they are available.</p>{% endif %}
+  </div>
+  <div><h2>Product quotations</h2><p>Send the products and quantities you need in one request.</p><a class="btn primary" href="{% url 'quote' %}">Request a Quote</a></div>
+</section>
+{% endblock %}

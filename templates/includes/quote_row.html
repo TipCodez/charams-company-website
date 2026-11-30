@@ -1,0 +1,7 @@
+<div class="quote-row">
+  {{ line.non_field_errors }}
+  {% for field in line.visible_fields %}
+    {% if field.name != 'DELETE' %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endif %}
+  {% endfor %}
+  {% if line.DELETE %}<label class="remove-check">{{ line.DELETE }} Remove this item</label>{% endif %}
+</div>

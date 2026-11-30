@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load store_media static %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-images" aria-hidden="true">
+    {% for store in nav_stores|slice:":4" %}
+      <img class="hero-slide{% if forloop.first %} active{% endif %}" src="{{ store|store_picture:1 }}" alt="" data-store="{{ store.name }}" data-caption="{% if store.banner_image or store.image %}Store photograph{% else %}Illustrative image{% endif %}">
+    {% empty %}
+      <img class="hero-slide active" src="{% static 'images/timber.webp' %}" alt="">
+    {% endfor %}
+  </div>
+  <div class="shell hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow hero-label"><span></span> SUNYANI, GHANA</p>
+      <h1 id="hero-heading">Quality Products.<br><em>Reliable Service.</em></h1>
+      <p>Your trusted destination for quality timber, electrical products, meat products, and plumbing materials.</p>
+      <div class="actions"><a class="btn gold" href="{% url 'stores' %}">Explore Our Stores <span aria-hidden="true">↗</span></a><a class="btn glass" href="{% url 'quote' %}">Request a Quote</a></div>
+    </div>
+    <div class="hero-panel">
+      <div><strong data-slide-name>{{ nav_stores.0.name|default:"Our stores" }}</strong><small data-slide-caption>{% if nav_stores.0.banner_image or nav_stores.0.image %}Store photograph{% else %}Illustrative image{% endif %}</small></div>
+      <button type="button" class="slide-control" aria-label="Pause store slideshow" hidden>Pause</button>
+      <button type="button" class="slide-next" aria-label="Next store image" hidden>→</button>
+    </div>
+  </div>
+</section>
+<section class="shell section">
+  <div class="section-heading"><div><p class="eyebrow">SHOP BY DIVISION</p><h2>Our stores</h2></div><a class="text-link" href="{% url 'products' %}">Browse all products <span aria-hidden="true">↗</span></a></div>
+  {% include "includes/store_cards.html" %}
+</section>
+<section class="section soft"><div class="shell">
+  <div class="section-heading"><div><p class="eyebrow">THE CATALOGUE</p><h2>Featured products</h2></div></div>
+  {% include "includes/product_cards.html" with products=featured empty_message="Featured products will appear here as the catalogue is updated." %}
+</div></section>
+<section class="shell section split">
+  <div><p class="eyebrow">ABOUT CHARAMS</p><h2>Four stores. One company.</h2><div class="prose">{{ company.about|linebreaks }}</div><a class="text-link" href="{% url 'about' %}">About Us <span aria-hidden="true">↗</span></a></div>
+  <div class="panel"><h3>Why choose us</h3><ul class="points">{% for point in company.selling_points.splitlines %}{% if point %}<li>{{ point }}</li>{% endif %}{% endfor %}</ul></div>
+</section>
+<section class="shell quote-band"><h2>Looking for quality products? Let us help you find what you need.</h2><a class="btn gold" href="{% url 'quote' %}">Request a Quote <span aria-hidden="true">↗</span></a></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Our Stores · {{ company.name }}{% endblock %}
+{% block og_title %}Our Stores · {{ company.name }}{% endblock %}
+{% block description %}Explore the timber, electrical, meat and plumbing divisions of {{ company.name }} in Sunyani.{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="shell"><h1>Our stores</h1><p>Explore our four divisions in Sunyani, Ghana.</p></div></section>
+<section class="shell section">{% include "includes/store_cards.html" %}</section>
+{% endblock %}

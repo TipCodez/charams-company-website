@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · {{ company.name }}{% endblock %}
+{% block og_title %}{{ product.name }} · {{ company.name }}{% endblock %}
+{% block og_description %}{{ product.short_description }}{% endblock %}
+{% block description %}{{ product.short_description }}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block twitter_card %}{% if product_image_url %}summary_large_image{% else %}summary{% endif %}{% endblock %}
+{% block social_image %}{% if product_image_url %}<meta property="og:image" content="{{ product_image_url }}"><meta property="og:image:alt" content="{{ product.name }}">{% endif %}{% endblock %}
+{% block structured_data %}{% load seo %}{% json_ld product_schema %}{% json_ld product_breadcrumb_schema %}{% endblock %}
+{% block content %}
+<section class="shell section">
+  <p><a href="{{ product.category.store.get_absolute_url }}">← {{ product.category.store.name }}</a></p>
+  <div class="split detail">
+    <div>
+      {% if product.image %}<img class="detail-image" src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="product-image detail-image">Product image coming soon</div>{% endif %}
+      {% if product.gallery.all %}<div class="gallery">{% for image in product.gallery.all %}<a href="{{ image.image.url }}"><img src="{{ image.image.url }}" alt="{{ image.alt_text }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+    </div>
+    <div><p class="eyebrow">{{ product.category.name }}</p><h1>{{ product.name }}</h1><p class="lead">{{ product.short_description }}</p>
+      {% include "includes/product_meta.html" %}
+      <div class="prose">{{ product.description|linebreaks }}</div>
+      <div class="actions"><a class="btn primary" href="{% url 'quote' %}?product={{ product.slug }}">Request a Quote</a>{% if product_whatsapp %}<a class="btn outline" href="{{ product_whatsapp }}">Enquire on WhatsApp</a>{% endif %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
