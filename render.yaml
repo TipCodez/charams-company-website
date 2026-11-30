@@ -17,19 +17,10 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: DJANGO_ALLOWED_HOSTS
-        fromService:
-          name: charams-company-progress
-          type: web
-          envVarKey: RENDER_EXTERNAL_HOSTNAME
+        value: charams-company-progress.onrender.com
       - key: DJANGO_SITE_URL
-        fromService:
-          name: charams-company-progress
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://charams-company-progress.onrender.com
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        fromService:
-          name: charams-company-progress
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://charams-company-progress.onrender.com
       - key: DJANGO_TRUST_PROXY
         value: "1"
