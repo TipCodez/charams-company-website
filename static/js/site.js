@@ -23,7 +23,6 @@ if (menu) {
 const slides = [...document.querySelectorAll('.hero-slide')];
 if (slides.length > 1) {
   const slideInterval = 3800;
-  const toggle = document.querySelector('.slide-control');
   const next = document.querySelector('.slide-next');
   const label = document.querySelector('[data-slide-name]');
   const caption = document.querySelector('[data-slide-caption]');
@@ -39,23 +38,25 @@ if (slides.length > 1) {
     caption.textContent = slides[index].dataset.caption;
   }
 
-  function setPlaying(playing) {
+  function stopSlideshow() {
     window.clearInterval(timer);
-    timer = playing ? window.setInterval(advance, slideInterval) : undefined;
-    toggle.textContent = playing ? 'Pause' : 'Play';
-    toggle.setAttribute('aria-label', playing ? 'Pause store slideshow' : 'Play store slideshow');
+    timer = undefined;
   }
 
-  toggle.hidden = false;
+  function startSlideshow() {
+    stopSlideshow();
+    if (!reducedMotion.matches) timer = window.setInterval(advance, slideInterval);
+  }
+
   next.hidden = false;
-  setPlaying(!reducedMotion.matches);
+  startSlideshow();
   reducedMotion.addEventListener('change', (event) => {
-    if (event.matches) setPlaying(false);
+    if (event.matches) stopSlideshow();
+    else startSlideshow();
   });
-  toggle.addEventListener('click', () => setPlaying(timer === undefined));
   next.addEventListener('click', () => {
     advance();
-    if (timer !== undefined) setPlaying(true);
+    if (timer !== undefined) startSlideshow();
   });
 }
 
