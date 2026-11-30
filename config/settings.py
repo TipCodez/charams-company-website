@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -56,7 +57,17 @@ TEMPLATES = [{
     ]},
 }]
 DATABASE_ENGINE = os.getenv("DJANGO_DATABASE", "postgresql").strip().lower()
-if DATABASE_ENGINE == "sqlite":
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+if DATABASE_URL:
+    DATABASES = {"default": dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=0 if DEBUG else 60,
+        conn_health_checks=True,
+        ssl_require=not DEBUG,
+    )}
+    if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
+        raise ImproperlyConfigured("DATABASE_URL must use PostgreSQL.")
+elif DATABASE_ENGINE == "sqlite":
     if not DEBUG:
         raise ImproperlyConfigured("SQLite is available only when DJANGO_DEBUG=1. Use PostgreSQL in production.")
     DATABASES = {"default": {

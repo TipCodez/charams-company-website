@@ -1,11 +1,3 @@
-databases:
-  - name: charams-progress-db
-    plan: free
-    region: frankfurt
-    databaseName: charams
-    user: charams
-    ipAllowList: []
-
 services:
   - type: web
     name: charams-company-progress
@@ -22,6 +14,8 @@ services:
         generateValue: true
       - key: DJANGO_DATABASE
         value: postgresql
+      - key: DATABASE_URL
+        sync: false
       - key: DJANGO_ALLOWED_HOSTS
         fromService:
           name: charams-company-progress
@@ -39,25 +33,3 @@ services:
           envVarKey: RENDER_EXTERNAL_URL
       - key: DJANGO_TRUST_PROXY
         value: "1"
-      - key: POSTGRES_DB
-        fromDatabase:
-          name: charams-progress-db
-          property: database
-      - key: POSTGRES_USER
-        fromDatabase:
-          name: charams-progress-db
-          property: user
-      - key: POSTGRES_PASSWORD
-        fromDatabase:
-          name: charams-progress-db
-          property: password
-      - key: POSTGRES_HOST
-        fromDatabase:
-          name: charams-progress-db
-          property: host
-      - key: POSTGRES_PORT
-        fromDatabase:
-          name: charams-progress-db
-          property: port
-      - key: POSTGRES_SSLMODE
-        value: require
