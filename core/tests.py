@@ -47,6 +47,9 @@ class SiteTests(TestCase):
         self.assertNotContains(self.client.get("/"), 'data-store="plumbing"')
         self.assertContains(self.client.get("/stores/"), 'data-store="plumbing"')
 
+    def test_store_cards_do_not_show_illustrative_image_badges(self):
+        self.assertNotContains(self.client.get("/stores/"), "Illustrative image")
+
     def test_contact_page_links_to_google_maps_directions(self):
         response = self.client.get("/contact/")
         self.assertContains(response, "Get Google Maps directions")

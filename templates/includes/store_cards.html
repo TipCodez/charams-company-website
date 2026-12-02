@@ -5,7 +5,6 @@
     <article class="card store-card" data-store="{{ store.slug }}">
       <a class="store-visual" href="{{ store.get_absolute_url }}" tabindex="-1" aria-hidden="true">
         <img src="{{ store|store_picture }}" alt="" loading="lazy" width="768" height="512">
-        {% if not store.image %}<small>Illustrative image</small>{% endif %}
       </a>
       <div class="card-body">
         <span class="store-icon" aria-hidden="true">
