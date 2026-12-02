@@ -49,6 +49,7 @@ class SiteTests(TestCase):
 
     def test_store_cards_do_not_show_illustrative_image_badges(self):
         self.assertNotContains(self.client.get("/stores/"), "Illustrative image")
+        self.assertNotContains(self.client.get("/"), "Illustrative image")
 
     def test_contact_page_links_to_google_maps_directions(self):
         response = self.client.get("/contact/")

@@ -24,7 +24,6 @@ const slides = [...document.querySelectorAll('.hero-slide')];
 if (slides.length > 1) {
   const slideInterval = 3800;
   const label = document.querySelector('[data-slide-name]');
-  const caption = document.querySelector('[data-slide-caption]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let timer;
@@ -34,7 +33,6 @@ if (slides.length > 1) {
     index = (index + 1) % slides.length;
     slides[index].classList.add('active');
     label.textContent = slides[index].dataset.store;
-    caption.textContent = slides[index].dataset.caption;
   }
 
   function stopSlideshow() {

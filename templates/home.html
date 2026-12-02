@@ -4,7 +4,7 @@
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-images" aria-hidden="true">
     {% for store in nav_stores|slice:":4" %}
-      <img class="hero-slide{% if forloop.first %} active{% endif %}" src="{{ store|store_picture:1 }}" alt="" data-store="{{ store.name }}" data-caption="{% if store.banner_image or store.image %}Store photograph{% else %}Illustrative image{% endif %}">
+      <img class="hero-slide{% if forloop.first %} active{% endif %}" src="{{ store|store_picture:1 }}" alt="" data-store="{{ store.name }}">
     {% empty %}
       <img class="hero-slide active" src="{% static 'images/timber.webp' %}" alt="">
     {% endfor %}
@@ -17,7 +17,7 @@
       <div class="actions"><a class="btn gold" href="{% url 'stores' %}">Explore Our Stores <span aria-hidden="true">↗</span></a><a class="btn glass" href="{% url 'quote' %}">Request a Quote</a></div>
     </div>
     <div class="hero-panel">
-      <div><strong data-slide-name>{{ nav_stores.0.name|default:"Our stores" }}</strong><small data-slide-caption>{% if nav_stores.0.banner_image or nav_stores.0.image %}Store photograph{% else %}Illustrative image{% endif %}</small></div>
+      <strong data-slide-name>{{ nav_stores.0.name|default:"Our stores" }}</strong>
     </div>
   </div>
 </section>
