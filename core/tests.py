@@ -43,6 +43,10 @@ class SiteTests(TestCase):
         self.assertNotContains(response, 'class="slide-next"')
         self.assertContains(response, "data-slide-name")
 
+    def test_plumbing_store_card_is_hidden_only_from_homepage(self):
+        self.assertNotContains(self.client.get("/"), 'data-store="plumbing"')
+        self.assertContains(self.client.get("/stores/"), 'data-store="plumbing"')
+
     def test_contact_page_links_to_google_maps_directions(self):
         response = self.client.get("/contact/")
         self.assertContains(response, "Get Google Maps directions")

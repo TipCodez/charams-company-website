@@ -1,7 +1,8 @@
 {% load store_media %}
-<div class="grid store-grid">
+<div class="grid store-grid{% if hide_plumbing %} store-grid-three{% endif %}">
   {% for store in nav_stores %}
-    <article class="card store-card">
+    {% if not hide_plumbing or store.slug != "plumbing" %}
+    <article class="card store-card" data-store="{{ store.slug }}">
       <a class="store-visual" href="{{ store.get_absolute_url }}" tabindex="-1" aria-hidden="true">
         <img src="{{ store|store_picture }}" alt="" loading="lazy" width="768" height="512">
         {% if not store.image %}<small>Illustrative image</small>{% endif %}
@@ -25,6 +26,7 @@
         <a class="text-link" href="{{ store.get_absolute_url }}" aria-label="Explore {{ store.name }}">Explore Store <span aria-hidden="true">↗</span></a>
       </div>
     </article>
+    {% endif %}
   {% empty %}
     <p>Store information will appear here when it is available.</p>
   {% endfor %}
