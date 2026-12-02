@@ -23,7 +23,6 @@ if (menu) {
 const slides = [...document.querySelectorAll('.hero-slide')];
 if (slides.length > 1) {
   const slideInterval = 3800;
-  const next = document.querySelector('.slide-next');
   const label = document.querySelector('[data-slide-name]');
   const caption = document.querySelector('[data-slide-caption]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,15 +47,10 @@ if (slides.length > 1) {
     if (!reducedMotion.matches) timer = window.setInterval(advance, slideInterval);
   }
 
-  next.hidden = false;
   startSlideshow();
   reducedMotion.addEventListener('change', (event) => {
     if (event.matches) stopSlideshow();
     else startSlideshow();
-  });
-  next.addEventListener('click', () => {
-    advance();
-    if (timer !== undefined) startSlideshow();
   });
 }
 

@@ -37,10 +37,11 @@ class SiteTests(TestCase):
         self.assertEqual(payloads[0]["address"]["addressLocality"], "Sunyani")
         self.assertIn("google.com/maps/dir/", payloads[0]["hasMap"])
 
-    def test_homepage_has_no_play_pause_slideshow_control(self):
+    def test_homepage_has_no_visible_slideshow_controls(self):
         response = self.client.get("/")
         self.assertNotContains(response, 'class="slide-control"')
-        self.assertContains(response, 'class="slide-next"')
+        self.assertNotContains(response, 'class="slide-next"')
+        self.assertContains(response, "data-slide-name")
 
     def test_contact_page_links_to_google_maps_directions(self):
         response = self.client.get("/contact/")

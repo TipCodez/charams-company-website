@@ -66,7 +66,6 @@ p { line-height: 1.65; }
 .hero-label span { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .hero-panel { justify-self: start; display: flex; align-items: center; gap: .65rem; padding: .65rem .85rem; border: 1px solid #ffffff60; border-radius: .6rem; background: #0e2434a6; backdrop-filter: blur(10px); }
 .hero-panel small { display: block; margin-top: .23rem; color: #dce4e9; }
-.hero-panel button { background: transparent; border: 1px solid #ffffff70; border-radius: .3rem; color: white; min-height: 44px; min-width: 44px; padding: .4rem; }
 .section { padding-block: clamp(2.6rem, 5.5vw, 5rem); }
 .soft { background: var(--paper); border-block: 1px solid #eeede7; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .65rem; margin-bottom: 1.35rem; }
