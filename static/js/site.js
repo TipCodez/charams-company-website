@@ -28,10 +28,13 @@ if (slides.length > 1) {
   let timer;
 
   function advance() {
-    slides[index].classList.remove('active');
+    const outgoing = slides[index];
+    outgoing.classList.remove('active');
+    outgoing.classList.add('leaving');
     index = (index + 1) % slides.length;
     slides[index].classList.add('active');
     if (label) label.textContent = slides[index].dataset.store;
+    window.setTimeout(() => outgoing.classList.remove('leaving'), 950);
   }
 
   function stopSlideshow() {

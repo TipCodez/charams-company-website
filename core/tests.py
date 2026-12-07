@@ -54,10 +54,15 @@ class SiteTests(TestCase):
                 positions = [content.index(f'data-store="{slug}"') for slug in expected]
                 self.assertEqual(positions, sorted(positions))
 
-    def test_mobile_slideshow_keeps_rotating_with_reduced_motion(self):
+    def test_mobile_slideshow_uses_zoom_transitions_with_reduced_motion(self):
         script = Path(settings.BASE_DIR, "static", "js", "site.js").read_text(encoding="utf-8")
+        stylesheet = Path(settings.BASE_DIR, "static", "css", "site.css").read_text(encoding="utf-8")
         self.assertIn("window.setInterval(advance, slideInterval)", script)
         self.assertNotIn("if (!reducedMotion.matches)", script)
+        self.assertIn("outgoing.classList.add('leaving')", script)
+        self.assertIn("@keyframes hero-zoom-in", stylesheet)
+        self.assertIn("@keyframes hero-zoom-out", stylesheet)
+        self.assertIn("hero-zoom-in-reduced", stylesheet)
 
     def test_store_cards_do_not_show_illustrative_image_badges(self):
         self.assertNotContains(self.client.get("/stores/"), "Illustrative image")
