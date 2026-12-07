@@ -187,7 +187,6 @@ legend { font-weight: 800; font-size: 1.1rem; padding-inline: .25rem; }
   .hero-inner { grid-template-columns: 1fr auto; align-items: end; }
   .hero-panel { justify-self: end; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .store-grid.store-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .split { grid-template-columns: 1.05fr .95fr; gap: 3rem; }
 }
 @media (min-width: 64rem) {

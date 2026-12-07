@@ -1,11 +1,13 @@
 import json
 import re
 from io import BytesIO
+from pathlib import Path
 
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 from PIL import Image
@@ -43,9 +45,19 @@ class SiteTests(TestCase):
         self.assertNotContains(response, 'class="slide-next"')
         self.assertContains(response, "data-slide-name")
 
-    def test_plumbing_store_card_is_hidden_only_from_homepage(self):
-        self.assertNotContains(self.client.get("/"), 'data-store="plumbing"')
-        self.assertContains(self.client.get("/stores/"), 'data-store="plumbing"')
+    def test_all_store_cards_use_the_requested_priority_order(self):
+        expected = ["cold-store", "electrical", "plumbing", "timber"]
+        self.assertEqual(list(Store.objects.values_list("slug", flat=True)), expected)
+        for url in ("/", "/stores/"):
+            with self.subTest(url=url):
+                content = self.client.get(url).content.decode()
+                positions = [content.index(f'data-store="{slug}"') for slug in expected]
+                self.assertEqual(positions, sorted(positions))
+
+    def test_mobile_slideshow_keeps_rotating_with_reduced_motion(self):
+        script = Path(settings.BASE_DIR, "static", "js", "site.js").read_text(encoding="utf-8")
+        self.assertIn("window.setInterval(advance, slideInterval)", script)
+        self.assertNotIn("if (!reducedMotion.matches)", script)
 
     def test_store_cards_do_not_show_illustrative_image_badges(self):
         self.assertNotContains(self.client.get("/stores/"), "Illustrative image")

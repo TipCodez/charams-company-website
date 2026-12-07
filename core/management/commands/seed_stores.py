@@ -11,10 +11,10 @@ MAPS_DIRECTIONS_URL = (
 )
 
 STORES = [
-    ("timber", "Timber Store", "Browse timber for building, carpentry and joinery."),
-    ("electrical", "Electrical Gadgets Store", "Explore electrical products and accessories."),
     ("cold-store", "Cold Store", "Browse meat products and check available pack sizes and selling units."),
+    ("electrical", "Electrical Gadgets Store", "Explore electrical products and accessories."),
     ("plumbing", "Plumbing Materials Store", "Explore materials for plumbing installations and repairs."),
+    ("timber", "Timber Store", "Browse timber for building, carpentry and joinery."),
 ]
 
 
